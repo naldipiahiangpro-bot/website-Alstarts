@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALSTARTSS.1D - Official Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Background Particles */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        .logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ff4757;
+            box-shadow: 0 0 30px rgba(255, 71, 87, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 3.5em;
+            color: #ff4757;
+            text-shadow: 3px 3px 0 #333;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .left-panel, .right-panel {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ff4757;
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #ff4757;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #ff4757;
+        }
+        
+        /* Owner Info Box */
+        .owner-box {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .owner-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .owner-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Player List */
+        .player-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .player-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .player-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .player-list::-webkit-scrollbar-thumb {
+            background: #ff4757;
+            border-radius: 10px;
+        }
+        
+        .player-item {
+            background: #f8f9fa;
+            border-left: 5px solid #ff4757;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .player-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-role {
+            font-weight: bold;
+            color: #ff4757;
+        }
+        
+        .player-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .player-id {
+            color: #666;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            animation: bounce 2s infinite;
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, #2ed573, #1dd1a1);
+            color: white;
+        }
+        
+        .btn-kick {
+            background: linear-gradient(135deg, #ff4757, #ff3838);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            animation: modalSlideUp 0.5s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 3px solid #ff4757;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-title {
+            font-size: 2.2em;
+            color: #ff4757;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #333;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #ff4757;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .form-select:focus {
+            border-color: #ff4757;
+            outline: none;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff4757;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: #ff3838;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 3px 3px 0 #333, 0 0 10px rgba(255, 71, 87, 0.5); }
+            to { text-shadow: 3px 3px 0 #333, 0 0 20px rgba(255, 71, 87, 0.8), 0 0 30px rgba(255, 71, 87, 0.6); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes modalSlideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .team-title {
+                font-size: 2.5em;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="https://png.pngtree.com/png-clipart/20250103/original/pngtree-star-logo-design-png-image_3651177.png" alt="ALSTARTSS Logo">
+            </div>
+            <h1 class="team-title">𝐀𝐋𝐒𝐓𝐀𝐑𝐓𝐒𝐒.𝟏𝐃</h1>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Owner Info -->
+            <div class="left-panel">
+                <h2 class="section-title">
+                    ╔.★. .═══════════╗<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;𝘼𝙇𝙎𝙏𝘼𝙍𝙏𝙎𝙎.𝟭𝗗<br>
+                    ╚═══════════. .★.╝
+                </h2>
+                
+                <div class="owner-box">
+                    <h3>┏━━━𝗢𝘄𝗻𝗲𝗿 𝗜𝗻𝗳𝗼━━━━┓</h3>
+                    <div class="owner-info">
+                        <div class="info-item">
+                            <span>𝗡𝗮𝗺𝗲 :</span>
+                            <span>𝗡𝗔𝗟𝘇𝘇</span>
+                        </div>
+                        <div class="info-item">
+                            <span>𝗡𝗼𝗺𝗼𝗿 :</span>
+                            <span>+𝟲𝟮𝟴𝟭𝟯𝟰𝟭𝟰𝟲𝟬𝟬𝟰𝟳</span>
+                        </div>
+                    </div>
+                    <h3>┗━━━━━━━━━━━━━━━┛</h3>
+                </div>
+                
+                <h2 class="section-title">╔═══𝑫𝒂𝒇𝒕𝒂𝒓 𝑷𝒍𝒂𝒚𝒆𝒓════╗</h2>
+                <div class="player-list" id="playerList">
+                    <!-- Player list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Right Panel - Action Buttons -->
+            <div class="right-panel">
+                <div class="action-buttons">
+                    <button class="btn btn-add" onclick="openAddPlayerModal()">
+                        <i class="fas fa-user-plus"></i>
+                        𝑨𝒅𝒅 𝑵𝒆𝒘 𝑷𝒍𝒂𝒚𝒆𝒓
+                    </button>
+                    <button class="btn btn-kick" onclick="openKickPlayerModal()">
+                        <i class="fas fa-user-minus"></i>
+                        𝑲𝒊𝒄𝒌 𝑷𝒍𝒂𝒚𝒆𝒓
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 ALSTARTSS.1D Official Website | Created with ❤️ by NALzz</p>
+            <p>Data tersimpan secara permanen di browser Anda</p>
+        </div>
+    </div>
+    
+    <!-- Add Player Modal -->
+    <div id="addPlayerModal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeAddPlayerModal()">×</div>
+            <div class="modal-header">
+                <h2 class="modal-title">╬ 𝑨𝒅𝒅 𝑵𝒆𝒘 𝑷𝒍𝒂𝒚𝒆𝒓 ╬</h2>
+            </div>
+            
+            <form id="addPlayerForm">
+                <div class="form-group">
+                    <label class="form-label">╾ 𝑴𝒂𝒔𝒖𝒌𝒂𝒏 𝑵𝒂𝒎𝒆 :</label>
+                    <input type="text" class="form-input" id="playerName" placeholder="Masukkan nama player" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">╾ 𝑴𝒂𝒔𝒖𝒌𝒂𝒏 𝑰𝒅 𝑨𝒌𝒖𝒏 :</label>
+                    <input type="text" class="form-input" id="playerId" placeholder="Masukkan ID akun" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">╾ 𝑷𝒊𝒍𝒊𝒉 𝑴𝒆𝒕𝒐𝒅𝒆 :</label>
+                    <select class="form-select" id="playerRole" required>
+                        <option value="">-- Pilih Role --</option>
+                        <option value="Ketua">Ketua</option>
+                        <option value="Officer">Officer</option>
+                        <option value="Member">Member</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    〣 𝑺𝒕𝒂𝒓𝒕 𝑵𝒆𝒘 𝑷𝒍𝒂𝒚𝒆𝒓 〣
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Kick Player Modal -->
+    <div id="kickPlayerModal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeKickPlayerModal()">×</div>
+            <div class="modal-header">
+                <h2 class="modal-title">➭ 𝐎𝐰𝐧𝐞𝐫 : 𝐍𝐀𝐋𝐳𝐳</h2>
+                <p style="text-align: center; margin-top: 10px; color: #666;">
+                    𝘑𝘪𝘬𝘢 𝘪𝘯𝘨𝘪𝘯 𝘬𝘪𝘤𝘬 𝘱𝘭𝘢𝘺𝘦𝘳 𝘩𝘢𝘳𝘶𝘴 𝘮𝘦𝘯𝘨𝘶𝘯𝘢𝘬𝘢𝘯<br>
+                    𝘐𝘥 𝘱𝘭𝘢𝘺𝘦𝘳 𝘯𝘺𝘢 𝘴𝘢𝘫𝘢 𝘮𝘢𝘬𝘢 𝘢𝘬𝘢𝘯 𝘥𝘪 𝘬𝘪𝘤𝘬 𝘥𝘢𝘳𝘪<br>
+                    𝘞𝘦𝘣𝘴𝘪𝘦𝘵 𝘪𝘯𝘪, 𝘴𝘰𝘢𝘭 𝘯𝘺𝘢 𝘪𝘯𝘪 100% 𝘣𝘶𝘢𝘵𝘢𝘯<br>
+                    𝘋𝘢𝘳𝘪 𝘴𝘪𝘩 𝘕𝘈𝘓𝘻𝘻
+                </p>
+            </div>
+            
+            <form id="kickPlayerForm">
+                <div class="form-group">
+                    <label class="form-label">➽ 𝑴𝒂𝒔𝒖𝒌𝒂𝒏 𝑰𝒅 𝑷𝒍𝒂𝒚𝒆𝒓 :</label>
+                    <input type="text" class="form-input" id="kickPlayerId" placeholder="Masukkan ID player yang akan di-kick" required>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    ⇶ 𝑲𝒊𝒄𝒌 𝑺𝒕𝒂𝒓𝒕
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize Particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: ["#ff4757", "#2ed573", "#1e90ff", "#ffa502"] },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#ff4757",
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" }
+                    }
+                }
+            });
+            
+            // Load players from localStorage
+            loadPlayers();
+            
+            // Add default players if none exist
+            if (!localStorage.getItem('alstartssPlayers')) {
+                const defaultPlayers = [
+                    { name: "𝑹𝒐𝒌𝒊", id: "8154521862", role: "Ketua" },
+                    { name: "𝑵𝑨𝑳𝒛𝒛", id: "10878826251", role: "Officer" },
+                    { name: "𝑮𝒂𝒍𝒊𝒐", id: "6551244464", role: "Officer" },
+                    { name: "𝑽𝒊𝒌𝒍𝒆𝒚", id: "13971829081", role: "Member" },
+                    { name: "𝑲𝒐𝒂𝒏", id: "13054327470", role: "Member" },
+                    { name: "𝑺𝒕𝒆𝒗𝒆", id: "8416603140", role: "Member" },
+                    { name: "𝑺𝒆𝒚𝒗𝒂", id: "11576299637", role: "Member" },
+                    { name: "𝒓𝒐𝒌𝒊𝟐", id: "6946971983", role: "Member" }
+                ];
+                localStorage.setItem('alstartssPlayers', JSON.stringify(defaultPlayers));
+                loadPlayers();
+            }
+        });
+        
+        // Load players from localStorage
+        function loadPlayers() {
+            const playerList = document.getElementById('playerList');
+            const players = JSON.parse(localStorage.getItem('alstartssPlayers') || '[]');
+            
+            // Clear current list
+            playerList.innerHTML = '';
+            
+            // Group players by role
+            const groupedPlayers = {
+                'Ketua': [],
+                'Officer': [],
+                'Member': []
+            };
+            
+            players.forEach(player => {
+                if (groupedPlayers[player.role]) {
+                    groupedPlayers[player.role].push(player);
+                }
+            });
+            
+            // Display players by role
+            Object.keys(groupedPlayers).forEach(role => {
+                if (groupedPlayers[role].length > 0) {
+                    groupedPlayers[role].forEach((player, index) => {
+                        const playerItem = document.createElement('div');
+                        playerItem.className = 'player-item';
+                        playerItem.style.animationDelay = `${index * 0.1}s`;
+                        playerItem.innerHTML = `
+                            <div>
+                                <span class="player-role">${player.role} :</span>
+                                <span class="player-name"> ${player.name}</span>
+                            </div>
+                            <div class="player-id">ID: ${player.id}</div>
+                        `;
+                        playerList.appendChild(playerItem);
+                    });
+                }
+            });
+        }
+        
+        // Modal functions
+        function openAddPlayerModal() {
+            document.getElementById('addPlayerModal').style.display = 'flex';
+        }
+        
+        function closeAddPlayerModal() {
+            document.getElementById('addPlayerModal').style.display = 'none';
+            document.getElementById('addPlayerForm').reset();
+        }
+        
+        function openKickPlayerModal() {
+            document.getElementById('kickPlayerModal').style.display = 'flex';
+        }
+        
+        function closeKickPlayerModal() {
+            document.getElementById('kickPlayerModal').style.display = 'none';
+            document.getElementById('kickPlayerForm').reset();
+        }
+        
+        // Add Player Form Submission
+        document.getElementById('addPlayerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('playerName').value;
+            const id = document.getElementById('playerId').value;
+            const role = document.getElementById('playerRole').value;
+            
+            // Get existing players
+            const players = JSON.parse(localStorage.getItem('alstartssPlayers') || '[]');
+            
+            // Add new player
+            players.push({ name, id, role });
+            
+            // Save to localStorage
+            localStorage.setItem('alstartssPlayers', JSON.stringify(players));
+            
+            // Reload player list
+            loadPlayers();
+            
+            // Close modal and reset form
+            closeAddPlayerModal();
+            
+            // Show success message
+            alert(`Player ${name} berhasil ditambahkan sebagai ${role}!`);
+        });
+        
+        // Kick Player Form Submission
+        document.getElementById('kickPlayerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const kickId = document.getElementById('kickPlayerId').value;
+            
+            // Get existing players
+            let players = JSON.parse(localStorage.getItem('alstartssPlayers') || '[]');
+            
+            // Find player to kick
+            const playerIndex = players.findIndex(player => player.id === kickId);
+            
+            if (playerIndex !== -1) {
+                const playerName = players[playerIndex].name;
+                
+                // Remove player
+                players.splice(playerIndex, 1);
+                
+                // Save to localStorage
+                localStorage.setItem('alstartssPlayers', JSON.stringify(players));
+                
+                // Reload player list
+                loadPlayers();
+                
+                // Close modal and reset form
+                closeKickPlayerModal();
+                
+                // Show success message
+                alert(`Player ${playerName} (ID: ${kickId}) berhasil di-kick!`);
+            } else {
+                alert('Player dengan ID tersebut tidak ditemukan!');
+            }
+        });
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const addModal = document.getElementById('addPlayerModal');
+            const kickModal = document.getElementById('kickPlayerModal');
+            
+            if (event.target === addModal) {
+                closeAddPlayerModal();
+            }
+            if (event.target === kickModal) {
+                closeKickPlayerModal();
+            }
+        }
+    </script>
+</body>
+</html>
